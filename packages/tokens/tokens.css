@@ -44,6 +44,8 @@
   --danger: #b4392b;
   --danger-weak: #fbecea;
   --warn: #9a6b12;
+  --success: #15803d;         /* positive/healthy state (pairs with --danger) */
+  --success-weak: #e9f7ef;    /* tinted success background (ok pills, banners) */
 
   /* ── Status & priority — meaning-fixed; re-tune only with care ───────────
      neutral = not started, active = in progress, done = complete.
@@ -93,6 +95,8 @@
     --danger: #e0695b;
     --danger-weak: #2a1a18;
     --warn: #d8a43e;
+    --success: #56d98a;
+    --success-weak: #12271a;
     --status-neutral: #8794a6;
     --status-active: #4f9fe6;
     --status-done: #3fc492;
@@ -125,6 +129,8 @@
   --danger: #e0695b;
   --danger-weak: #2a1a18;
   --warn: #d8a43e;
+  --success: #56d98a;
+  --success-weak: #12271a;
   --status-neutral: #8794a6;
   --status-active: #4f9fe6;
   --status-done: #3fc492;
