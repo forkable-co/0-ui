@@ -1,0 +1,289 @@
+/* @0/ui component styles — drawn entirely from the @0/tokens contract.
+ * Import once in your app, AFTER @0/tokens/tokens.css:
+ *   import "@0/tokens/tokens.css";
+ *   import "@0/ui/ui.css";
+ * State styling keys off Base UI's data-attributes (data-highlighted,
+ * data-selected, data-popup-open, data-open) so markup stays declarative.
+ */
+
+/* ───────────────── Select / DatePicker trigger ───────────────── */
+.ui-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 10px 7px 11px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+.ui-select:hover {
+  border-color: var(--muted);
+}
+.ui-select:focus-visible,
+.ui-select[data-popup-open] {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-select:disabled,
+.ui-select[data-disabled] {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* ghost: borderless inline control */
+.ui-select--ghost {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.ui-select--ghost:hover {
+  background: var(--surface-3);
+  border-color: transparent;
+}
+
+/* inverse: sits on an accent/dark bar */
+.ui-select--inverse {
+  background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--on-accent) 22%, transparent);
+  color: var(--on-accent);
+}
+.ui-select--inverse:hover {
+  background: color-mix(in srgb, var(--on-accent) 18%, transparent);
+  border-color: color-mix(in srgb, var(--on-accent) 34%, transparent);
+}
+
+.ui-select-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.ui-select-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-select-text.is-placeholder {
+  color: var(--faint);
+}
+.ui-select-chev {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+.ui-select[data-popup-open] .ui-select-chev {
+  transform: rotate(180deg);
+}
+.ui-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* ───────────────── Select popup ───────────────── */
+.ui-select-positioner {
+  z-index: 50;
+}
+.ui-select-menu {
+  box-sizing: border-box;
+  min-width: var(--anchor-width, 168px);
+  max-height: min(var(--available-height, 320px), 320px);
+  overflow-y: auto;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  transform-origin: var(--transform-origin);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.ui-select-menu[data-starting-style],
+.ui-select-menu[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.ui-select-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 9px;
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  scroll-margin: 4px;
+}
+.ui-select-opt[data-highlighted] {
+  background: var(--surface-3);
+}
+.ui-select-opt[data-selected] {
+  font-weight: 600;
+}
+.ui-select-opt[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.ui-select-opt-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-select-check {
+  display: inline-flex;
+  flex: none;
+  color: var(--accent);
+}
+
+/* ───────────────── DatePicker ───────────────── */
+.ui-date {
+  justify-content: space-between;
+}
+.ui-date-ic {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+
+.ui-cal-positioner {
+  z-index: 50;
+}
+.ui-cal {
+  box-sizing: border-box;
+  width: 272px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  transform-origin: var(--transform-origin);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.ui-cal[data-starting-style],
+.ui-cal[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.ui-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.ui-cal-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.ui-cal-nav {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.ui-cal-nav:hover {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+.ui-cal-prev {
+  transform: rotate(90deg);
+}
+.ui-cal-next {
+  transform: rotate(-90deg);
+}
+.ui-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.ui-cal-dow {
+  margin-bottom: 4px;
+}
+.ui-cal-dowc {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+  padding: 2px 0;
+}
+.ui-cal-day {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.ui-cal-day:hover {
+  background: var(--surface-3);
+}
+.ui-cal-day:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.ui-cal-day.is-out {
+  color: var(--faint);
+}
+.ui-cal-day.is-today {
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+.ui-cal-day.is-sel {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.ui-cal-day.is-sel:hover {
+  background: var(--accent-hover);
+}
+.ui-cal-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.ui-cal-link {
+  font: inherit;
+  font-size: 13px;
+  color: var(--accent-ink);
+  background: transparent;
+  border: 0;
+  padding: 2px 4px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.ui-cal-link:hover {
+  background: var(--accent-weak);
+}
