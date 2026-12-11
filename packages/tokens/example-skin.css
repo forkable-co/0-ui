@@ -1,0 +1,27 @@
+/* Example app skin. Import AFTER tokens.css; override only the brand group and
+ * everything else (surfaces, status, elevation, radius) is inherited.
+ *
+ * This is a warmer, amber-accented look — illustrative, not a real app skin.
+ * Copy this pattern into your app's own stylesheet.
+ */
+
+:root {
+  --accent: #b9742a;
+  --accent-hover: #a4641f;
+  --accent-weak: #f6ecdd;
+  --accent-ink: #8a5214;
+  --on-accent: #ffffff;
+  --ring: rgba(185, 116, 42, 0.28);
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #e0a85f;
+    --accent-hover: #ecba76;
+    --accent-weak: #2a2113;
+    --accent-ink: #f0cf9c;
+    --on-accent: #1a1409;
+    --ring: rgba(224, 168, 95, 0.3);
+  }
+}

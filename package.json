@@ -1,0 +1,16 @@
+{
+  "name": "0-ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared frontend substrate for the 0 suite: @0/tokens (and, later, @0/ui).",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/forkable-co/0-ui.git"
+  },
+  "type": "module",
+  "scripts": {
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "test": "node scripts/check-tokens.mjs"
+  }
+}

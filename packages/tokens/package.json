@@ -1,0 +1,26 @@
+{
+  "name": "@0/tokens",
+  "version": "0.1.0",
+  "description": "The 0 suite design-token contract: themeable CSS custom properties with light + dark defaults.",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/forkable-co/0-ui.git",
+    "directory": "packages/tokens"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./tokens.css",
+    "./tokens.css": "./tokens.css",
+    "./example-skin.css": "./example-skin.css"
+  },
+  "style": "tokens.css",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "tokens.css",
+    "example-skin.css",
+    "README.md"
+  ]
+}
