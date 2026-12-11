@@ -13,7 +13,7 @@ guarantee the mechanics and the token vocabulary; each app supplies its brand.
 | Package | Status | What |
 |---|---|---|
 | [`@0/tokens`](./packages/tokens) | **v0.3** | The design-token contract — themeable CSS custom properties, light + dark. Framework-agnostic. |
-| `@0/ui` | planned | React components on headless primitives, styled with the tokens. Stood up when a second React app (type0's redesign) is the real consumer. |
+| [`@0/ui`](./packages/ui) | **v0.1** | React components (Select, DatePicker) on headless [Base UI](https://base-ui.com) primitives, styled with the tokens. Consumed as source, per-app skinned. |
 
 Design rationale and the full plan: `0-contrib/docs/0-ui-design.md`.
 
