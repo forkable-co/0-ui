@@ -87,15 +87,22 @@ read the same across skins. Re-tune only with care.
 
 ## Dark mode
 
-`tokens.css` ships an automatic dark theme via
-`@media (prefers-color-scheme: dark)`. Status/priority colours are lifted for
-dot legibility on dark surfaces, and `--on-accent` flips to a dark ink (white
-on the light-green dark-mode accent would fail contrast). An app that wants a
-manual toggle can re-declare the dark values under its own selector
-(e.g. `[data-theme="dark"]`).
+Dark applies two ways, so apps with and without a theme switcher both work:
+
+| State | Result |
+|---|---|
+| (default) | light; dark when the OS prefers dark |
+| `<html data-theme="dark">` | dark, regardless of OS |
+| `<html data-theme="light">` | light, regardless of OS |
+
+Set `data-theme` on the root element (or any ancestor) to drive a manual
+toggle; leave it unset to follow the OS. Status/priority colours are lifted for
+dot legibility on dark surfaces, and `--on-accent` flips to a dark ink (white on
+the light-green dark-mode accent would fail contrast).
 
 ## Notes
 
 - Light and dark token sets are kept in lock-step by `scripts/check-tokens.mjs`
-  (run in CI) — dark may only override tokens that exist in light.
+  (run in CI) — dark may only override tokens that exist in light, and the two
+  dark blocks (OS-preference and `data-theme="dark"`) must stay identical.
 - Design rationale: `0-contrib/docs/0-ui-design.md`.

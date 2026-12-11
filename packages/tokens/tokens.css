@@ -1,8 +1,15 @@
 /*! @0/tokens — the 0 suite design-token contract.
  *
- * One file of CSS custom properties, with light defaults and automatic dark
- * via `prefers-color-scheme`. Import it once, high in your cascade, then
- * reskin by overriding the BRAND group in your own `:root` afterwards.
+ * One file of CSS custom properties, with light defaults and dark applied two
+ * ways: automatically with the OS setting, and manually via a `data-theme`
+ * attribute (for apps with a theme switcher). Import it once, high in your
+ * cascade, then reskin by overriding the BRAND group in your own `:root`
+ * afterwards.
+ *
+ * Theme control:
+ *   (default)                → light; dark when the OS prefers dark
+ *   <html data-theme="dark">  → dark, regardless of OS
+ *   <html data-theme="light"> → light, regardless of OS
  *
  * Framework-agnostic: works in a React app, a server-rendered page, or plain
  * HTML. Values are the 0 suite's default ("plan0 green") skin; see README.
@@ -61,18 +68,19 @@
   --r-lg: 14px;
 }
 
+/* ── Dark theme ──────────────────────────────────────────────────────────────
+ * The block appears twice on purpose: once gated by the OS preference (with a
+ * data-theme="light" opt-out), once by an explicit data-theme="dark". Plain CSS
+ * cannot share one declaration block across an at-rule boundary; the two are
+ * kept byte-for-byte identical by scripts/check-tokens.mjs. Edit BOTH. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    /* brand */
+  :root:not([data-theme="light"]) {
     --accent: #5ac79e;
     --accent-hover: #6fd1ab;
     --accent-weak: #17271f;
     --accent-ink: #9fe6c9;
-    --on-accent: #0e1310;     /* dark ink: white on the light-green dark accent fails contrast */
+    --on-accent: #0e1310;
     --ring: rgba(90, 199, 158, 0.3);
-    /* --font-* carry over from the light block */
-
-    /* surfaces & text */
     --bg: #0e1310;
     --surface: #161c18;
     --surface-2: #131815;
@@ -82,13 +90,9 @@
     --faint: #717b73;
     --line: #262d27;
     --line-strong: #323a33;
-
-    /* semantic */
     --danger: #e0695b;
     --danger-weak: #2a1a18;
     --warn: #d8a43e;
-
-    /* status & priority — lifted for dot legibility on dark surfaces */
     --status-neutral: #8794a6;
     --status-active: #4f9fe6;
     --status-done: #3fc492;
@@ -96,13 +100,40 @@
     --prio-medium: #4f9fe6;
     --prio-high: #e0a63e;
     --prio-urgent: #e9728f;
-
-    /* elevation */
     --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.25);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.25);
     --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 16px 42px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
-
-    /* --r-* carry over from the light block */
   }
+}
+[data-theme="dark"] {
+  --accent: #5ac79e;
+  --accent-hover: #6fd1ab;
+  --accent-weak: #17271f;
+  --accent-ink: #9fe6c9;
+  --on-accent: #0e1310;
+  --ring: rgba(90, 199, 158, 0.3);
+  --bg: #0e1310;
+  --surface: #161c18;
+  --surface-2: #131815;
+  --surface-3: #1d241f;
+  --ink: #e9ede9;
+  --muted: #9ba69d;
+  --faint: #717b73;
+  --line: #262d27;
+  --line-strong: #323a33;
+  --danger: #e0695b;
+  --danger-weak: #2a1a18;
+  --warn: #d8a43e;
+  --status-neutral: #8794a6;
+  --status-active: #4f9fe6;
+  --status-done: #3fc492;
+  --prio-low: #8794a6;
+  --prio-medium: #4f9fe6;
+  --prio-high: #e0a63e;
+  --prio-urgent: #e9728f;
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 42px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
 }
