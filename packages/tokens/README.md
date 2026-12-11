@@ -76,7 +76,7 @@ Apps self-host their fonts; the tokens only name the family.
 | Surfaces | `--bg`, `--surface`, `--surface-2`, `--surface-3` |
 | Text | `--ink`, `--muted`, `--faint` |
 | Lines | `--line`, `--line-strong` |
-| Feedback | `--danger`, `--danger-weak`, `--warn` |
+| Feedback | `--danger`, `--danger-weak`, `--warn`, `--success`, `--success-weak` |
 | Status | `--status-neutral` (not started), `--status-active` (in progress), `--status-done` (complete) |
 | Priority | `--prio-low`, `--prio-medium`, `--prio-high`, `--prio-urgent` |
 | Elevation | `--shadow-xs`, `--shadow-sm`, `--shadow-md`, `--shadow-lg` |
