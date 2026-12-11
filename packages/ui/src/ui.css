@@ -6,6 +6,17 @@
  * data-selected, data-popup-open, data-open) so markup stays declarative.
  */
 
+/* Own our box model, independent of the host app's reset: menu/calendar
+ * children use width:100% + padding, so without border-box they overflow and
+ * the popup grows a stray horizontal scrollbar. */
+.ui-select,
+.ui-select-menu,
+.ui-cal,
+.ui-select-menu *,
+.ui-cal * {
+  box-sizing: border-box;
+}
+
 /* ───────────────── Select / DatePicker trigger ───────────────── */
 .ui-select {
   display: inline-flex;
