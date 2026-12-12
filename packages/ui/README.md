@@ -57,5 +57,5 @@ Both are app-agnostic: no dependency on any app's icon set or i18n runtime.
 
 Every colour, radius and shadow is a `@0/tokens` variable. An app's skin (its
 `:root` overrides of the brand group) flows through automatically — `@0/ui`
-renders in plan0 green, type0 teal or data0 blue with no component changes.
+renders in any app's skin with no component changes.
 Light and dark follow `@0/tokens`.
