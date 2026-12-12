@@ -1,0 +1,50 @@
+# @0/i18n
+
+The 0 suite's **TypeScript i18n runtime**. The catalog *data* lives in the
+[`0-i18n`](https://github.com/forkable-co/0-i18n) repo; this package is the *code* that reads it
+(ADR 0002 there). Its behaviour mirrors the Rust runtime `zero-i18n` in `0-libs`, and the
+`conformance/` suite in `0-i18n` asserts the two agree.
+
+```ts
+import { I18n } from "@0/i18n";
+
+// `embedded` is produced at build time from $ZERO_I18N_DIR (see below).
+const i18n = new I18n(embedded, "fr");
+
+i18n.t("Save");                              // "Enregistrer" — falls back to "Save" if missing
+i18n.tc("@msg", "Couldn't open {name}: {e}", // context-qualified + placeholders
+        { name: "notes.md", e: "permission denied" });
+i18n.tn("{n} page|{n} pages", 3);            // "3 pages" — CLDR plural via Intl.PluralRules + {n}
+```
+
+Lookup order for `pt-br`: `pt-br` app → `pt-br` common → `pt` app → `pt` common → the English key.
+A missing translation never throws — it shows English.
+
+## Build-time embedding
+
+Apps **do not depend on `0-i18n`** as an npm package. A build step reads a checkout pointed to by
+`ZERO_I18N_DIR` and produces the `EmbeddedLocale[]` this runtime takes, as code-split chunks (one
+per locale):
+
+```
+ZERO_I18N_DIR=../0-i18n pnpm build
+```
+
+- **Unset** (default): embed nothing — English-only, still builds.
+- **Set**: embed the app's own locales (those with a `locales/<locale>/<app>.tsv`).
+
+The vite plugin that does this reads `locales/<locale>/common.tsv` + `locales/<locale>/<app>.tsv`
+and emits `[locale, commonTsv, appTsv]` entries. It is **TODO(vite-plugin)** — scaffolded here as
+the documented contract; the runtime itself is complete and tested.
+
+## Notes
+
+- Plurals are CLDR-driven: the locale's integer categories (0–1000) are derived by sampling
+  `Intl.PluralRules`, and the catalog's `|`-separated forms index into them. `zero-i18n` uses a
+  small built-in category table for the same locales; both agree today, guarded by the conformance
+  suite. **Follow-up:** move that category contract into `0-i18n` as data so a single source feeds
+  both runtimes.
+- Framework-agnostic: no React dependency. A thin React binding (a `useT` hook / provider) can be a
+  later export once a React app consumes it.
+
+MPL-2.0.
