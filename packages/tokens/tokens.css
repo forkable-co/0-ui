@@ -12,7 +12,7 @@
  *   <html data-theme="light"> → light, regardless of OS
  *
  * Framework-agnostic: works in a React app, a server-rendered page, or plain
- * HTML. Values are the 0 suite's default ("plan0 green") skin; see README.
+ * HTML. Values are the 0 suite's default green skin; see README.
  */
 
 :root {

@@ -21,7 +21,7 @@ Design rationale and the full plan: `0-contrib/docs/0-ui-design.md`.
 
 `@0/tokens` is just CSS, so apps take it two ways:
 
-- **Build-step apps (React/pnpm, e.g. plan0):** add it as a git dependency
+- **Build-step apps (React/pnpm):** add it as a git dependency
   pinned to a `0-ui` rev — the same governance as `0-libs` crates (a bump is
   its own PR), so no package registry is required:
 
@@ -32,7 +32,7 @@ Design rationale and the full plan: `0-contrib/docs/0-ui-design.md`.
   }
   ```
 
-- **No-build apps (vanilla, server-served — care0, type0, data0):** vendor
+- **No-build apps (vanilla, server-served):** vendor
   `packages/tokens/tokens.css` into the app and record the `0-ui` rev it came
   from; re-sync on a bump.
 

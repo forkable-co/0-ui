@@ -6,9 +6,8 @@ light defaults and automatic dark via `prefers-color-scheme`. It is the shared
 built once looks right everywhere, and each app keeps its own identity by
 overriding a small **brand** group.
 
-Framework-agnostic — it is plain CSS variables, so it works in a React app
-(plan0), a server-rendered page, or a vanilla HTML/JS UI (care0, type0, data0)
-with no build step.
+Framework-agnostic — it is plain CSS variables, so it works in a React app, a
+server-rendered page, or a vanilla HTML/JS UI, with no build step.
 
 ## Use it
 
