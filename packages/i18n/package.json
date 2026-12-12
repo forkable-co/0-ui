@@ -1,0 +1,25 @@
+{
+  "name": "@0/i18n",
+  "version": "0.1.0",
+  "description": "The 0 suite TypeScript i18n runtime: reads the 0-i18n TSV catalogs (locale→base→English, CLDR plurals via Intl.PluralRules, placeholders). Catalog data lives in the 0-i18n repo, embedded at build time.",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/forkable-co/0-ui.git",
+    "directory": "packages/i18n"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

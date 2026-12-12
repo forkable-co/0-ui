@@ -14,6 +14,7 @@ guarantee the mechanics and the token vocabulary; each app supplies its brand.
 |---|---|---|
 | [`@0/tokens`](./packages/tokens) | **v0.3** | The design-token contract — themeable CSS custom properties, light + dark. Framework-agnostic. |
 | [`@0/ui`](./packages/ui) | **v0.1** | React components (Select, DatePicker) on headless [Base UI](https://base-ui.com) primitives, styled with the tokens. Consumed as source, per-app skinned. |
+| [`@0/i18n`](./packages/i18n) | **v0.1** | TypeScript i18n runtime — reads the [`0-i18n`](https://github.com/forkable-co/0-i18n) TSV catalogs (locale→base→English, CLDR plurals, placeholders). Framework-agnostic; catalog data embedded at build time. Mirrors `zero-i18n` in `0-libs`. |
 
 Design rationale and the full plan: `0-contrib/docs/0-ui-design.md`.
 
