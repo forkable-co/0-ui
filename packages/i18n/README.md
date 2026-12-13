@@ -39,11 +39,11 @@ the documented contract; the runtime itself is complete and tested.
 
 ## Notes
 
-- Plurals are CLDR-driven: the locale's integer categories (0–1000) are derived by sampling
-  `Intl.PluralRules`, and the catalog's `|`-separated forms index into them. `zero-i18n` uses a
-  small built-in category table for the same locales; both agree today, guarded by the conformance
-  suite. **Follow-up:** move that category contract into `0-i18n` as data so a single source feeds
-  both runtimes.
+- Plurals are CLDR-driven: a catalog's `|`-separated forms are listed in the locale's full CLDR
+  category order (`Intl.PluralRules().resolvedOptions().pluralCategories`), so French is
+  `[one, many, other]` (3 forms), Russian `[one, few, many, other]` (4), English `[one, other]`
+  (2). `zero-i18n` (Rust) matches this via `intl_pluralrules`; the `0-i18n` conformance suite
+  asserts the two agree on every case.
 - Framework-agnostic: no React dependency. A thin React binding (a `useT` hook / provider) can be a
   later export once a React app consumes it.
 
