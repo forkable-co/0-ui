@@ -130,42 +130,41 @@ export function fill(template: string, args?: Args): string {
   );
 }
 
-const INTEGER_CATEGORIES = new Map<string, string[]>();
-
 /**
- * The CLDR cardinal categories a locale reaches for **whole numbers 0–1000**, in canonical order
- * — exactly the set a `|`-separated catalog row lists (see `0-i18n/docs/catalog-format.md`).
+ * The CLDR cardinal categories a locale uses, in canonical order — exactly the set a `|`-separated
+ * catalog row lists (see `0-i18n/docs/catalog-format.md`): French `[one, many, other]`, Russian
+ * `[one, few, many, other]`, English `[one, other]`, Japanese `[other]`.
  *
- * Derived by sampling `Intl.PluralRules`, so it is CLDR-driven, not a hand table. Sampling only
- * integers 0–1000 is deliberate: e.g. modern French also defines `many` (for values like 10⁶), but
- * no integer ≤ 1000 reaches it, so French stays `[one, other]` as the format specifies.
+ * Taken straight from `Intl.PluralRules.resolvedOptions().pluralCategories`, so it is CLDR-driven,
+ * not a hand table. `zero-i18n` (Rust) matches this via `intl_pluralrules`; the 0-i18n conformance
+ * suite asserts the two agree.
  */
-function integerCategories(locale: string, pr: Intl.PluralRules): string[] {
-  const cached = INTEGER_CATEGORIES.get(locale);
-  if (cached) return cached;
-  const seen = new Set<string>();
-  for (let n = 0; n <= 1000; n++) seen.add(pr.select(n));
-  const cats = CANONICAL_ORDER.filter((c) => seen.has(c));
-  INTEGER_CATEGORIES.set(locale, cats);
-  return cats;
-}
-
-/**
- * Pick the plural form for `count` using CLDR rules via `Intl.PluralRules`. The form list is
- * indexed by the locale's integer categories (see {@link integerCategories}) — the same model the
- * Rust runtime uses. A selected category outside that set (e.g. French `many`) collapses to
- * `other`. Returns `undefined` if the list does not line up, so the caller falls back to English.
- */
-export function selectPlural(locale: string, count: number, forms: string[]): string | undefined {
+export function pluralCategories(locale: string): string[] {
   let pr: Intl.PluralRules;
   try {
     pr = new Intl.PluralRules(locale, { type: "cardinal" });
   } catch {
+    return ["other"];
+  }
+  const used = pr.resolvedOptions().pluralCategories as readonly string[];
+  return CANONICAL_ORDER.filter((c) => used.includes(c));
+}
+
+/**
+ * Pick the plural form for `count` using CLDR rules via `Intl.PluralRules`. The form list is
+ * indexed by the locale's categories (see {@link pluralCategories}), the same model the Rust
+ * runtime uses. Returns `undefined` if the list does not line up, so the caller falls back to
+ * English.
+ */
+export function selectPlural(locale: string, count: number, forms: string[]): string | undefined {
+  const cats = pluralCategories(locale);
+  if (forms.length !== cats.length) return forms[forms.length - 1];
+  let cat: string;
+  try {
+    cat = new Intl.PluralRules(locale, { type: "cardinal" }).select(count);
+  } catch {
     return forms[forms.length - 1];
   }
-  const cats = integerCategories(locale, pr);
-  if (forms.length !== cats.length) return forms[forms.length - 1];
-  const cat = pr.select(count);
   let idx = cats.indexOf(cat);
   if (idx < 0) idx = cats.indexOf("other");
   if (idx < 0) idx = cats.length - 1;
