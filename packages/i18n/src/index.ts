@@ -41,9 +41,13 @@ export class I18n {
     return fill(this.lookup("", source) ?? source, args);
   }
 
-  /** Translation for a context-qualified string (a label, `@msg` or `@id` row). */
+  /**
+   * Translation for a context-qualified string (a label, `@msg` or `@id` row). A label context
+   * falls back to the plain row before English, per the catalog-format spec ("the app falls back
+   * to the plain row").
+   */
   tc(context: string, source: string, args?: Args): string {
-    return fill(this.lookup(context, source) ?? source, args);
+    return fill(this.lookup(context, source) ?? this.lookup("", source) ?? source, args);
   }
 
   /** Select a plural form for `count` and fill `{n}` (plus any extra `args`). */
