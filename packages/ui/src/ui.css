@@ -298,3 +298,217 @@
 .ui-cal-link:hover {
   background: var(--accent-weak);
 }
+
+/* ───────────────── SuiteHeader (cross-product chrome) ───────────────── */
+.ui-suitehead {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+  padding: 0 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+}
+.ui-suitehead-left,
+.ui-suitehead-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ui-suitehead-brand {
+  display: inline-flex;
+  align-items: center;
+}
+.ui-suitehead-product {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ───────────────── AppSwitcher (launcher) ───────────────── */
+.ui-apps-trigger,
+.ui-usermenu-trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font: inherit;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.ui-apps-trigger:hover,
+.ui-usermenu-trigger:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.ui-apps-trigger:focus-visible,
+.ui-usermenu-trigger:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px var(--accent-weak);
+}
+.ui-apps-trigger[data-popup-open],
+.ui-usermenu-trigger[data-popup-open] {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.ui-apps-menu,
+.ui-usermenu-menu {
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.ui-apps-menu *,
+.ui-usermenu-menu * {
+  box-sizing: border-box;
+}
+.ui-apps-head {
+  padding: 4px 8px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+.ui-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(128px, 1fr));
+  gap: 4px;
+}
+.ui-apps-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+.ui-apps-item[data-highlighted],
+.ui-apps-item:hover {
+  background: var(--surface-2);
+}
+.ui-apps-item.is-current {
+  background: var(--accent-weak);
+}
+.ui-apps-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+.ui-apps-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.ui-apps-check {
+  display: inline-flex;
+  color: var(--accent);
+  flex: none;
+}
+
+/* ───────────────── User / org menu ───────────────── */
+.ui-usermenu-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.ui-usermenu-name {
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--ink);
+}
+.ui-usermenu-chev {
+  display: inline-flex;
+  color: var(--muted);
+}
+.ui-usermenu-menu {
+  min-width: 220px;
+  padding: 6px;
+}
+.ui-usermenu-id {
+  padding: 8px 10px 10px;
+}
+.ui-usermenu-id-name {
+  font-weight: 600;
+}
+.ui-usermenu-id-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 1px;
+}
+.ui-usermenu-id-org {
+  color: var(--faint);
+  font-size: 12px;
+  margin-top: 4px;
+}
+.ui-usermenu-sep {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--line);
+  border: none;
+}
+.ui-usermenu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+}
+.ui-usermenu-item[data-highlighted] {
+  background: var(--surface-2);
+}
+.ui-usermenu-item[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.ui-usermenu-item-icon {
+  display: inline-flex;
+  color: var(--muted);
+}

@@ -6,3 +6,7 @@ export { Select } from "./select";
 export type { SelectOption, SelectProps } from "./select";
 export { DatePicker } from "./date-picker";
 export type { DatePickerProps, DatePickerLabels } from "./date-picker";
+export { AppSwitcher } from "./app-switcher";
+export type { AppSwitcherProps, SuiteApp } from "./app-switcher";
+export { SuiteHeader } from "./suite-header";
+export type { SuiteHeaderProps, SuiteUser } from "./suite-header";
