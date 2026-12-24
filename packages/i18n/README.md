@@ -1,4 +1,4 @@
-# @0/i18n
+# @forkable-co/i18n
 
 The 0 suite's **TypeScript i18n runtime**. The catalog *data* lives in the
 [`0-i18n`](https://github.com/forkable-co/0-i18n) repo; this package is the *code* that reads it
@@ -6,7 +6,7 @@ The 0 suite's **TypeScript i18n runtime**. The catalog *data* lives in the
 `conformance/` suite in `0-i18n` asserts the two agree.
 
 ```ts
-import { I18n } from "@0/i18n";
+import { I18n } from "@forkable-co/i18n";
 
 // `embedded` is produced at build time from $ZERO_I18N_DIR (see below).
 const i18n = new I18n(embedded, "fr");

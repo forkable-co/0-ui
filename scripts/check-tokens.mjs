@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Guards the @0/tokens contract:
+// Guards the @forkable-co/tokens contract:
 //   - no token is declared twice within a block;
 //   - the dark block overrides only tokens the light block defines;
 //   - the two dark blocks (OS-preference and data-theme="dark") are identical,
@@ -49,7 +49,7 @@ if (!darkMedia) errors.push("no OS-preference dark block found");
 if (!darkAttr) errors.push('no [data-theme="dark"] block found');
 
 if (errors.length) {
-  console.error("✗ @0/tokens contract check failed:");
+  console.error("✗ @forkable-co/tokens contract check failed:");
   for (const e of errors) console.error("  - " + e);
   process.exit(1);
 }
@@ -82,7 +82,7 @@ if (ser(mediaDecls) !== ser(attrDecls)) {
 }
 
 if (errors.length) {
-  console.error("✗ @0/tokens contract check failed:");
+  console.error("✗ @forkable-co/tokens contract check failed:");
   for (const e of errors) console.error("  - " + e);
   process.exit(1);
 }
@@ -90,6 +90,6 @@ if (errors.length) {
 const darkNames = new Set(mediaDecls.map(([n]) => n));
 const themeFixed = lightDecls.filter(([n]) => !darkNames.has(n)).map(([n]) => n);
 console.log(
-  `✓ @0/tokens OK — ${lightNames.size} tokens; ${darkNames.size} re-themed in dark ` +
+  `✓ @forkable-co/tokens OK — ${lightNames.size} tokens; ${darkNames.size} re-themed in dark ` +
     `(both blocks identical), ${themeFixed.length} theme-independent (${themeFixed.join(", ")}).`,
 );

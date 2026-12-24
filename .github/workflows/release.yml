@@ -1,0 +1,37 @@
+name: release
+
+# Tag-driven publish of @forkable-co/tokens + @forkable-co/ui to GitHub Packages.
+# Tag the repo `vX.Y.Z` to cut a release; the package versions are read from each
+# package.json (bump those in the same commit as the tag).
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@forkable-co"
+      - run: pnpm install --frozen-lockfile
+      - name: Build @forkable-co/ui
+        run: pnpm --filter @forkable-co/ui build
+      - name: Publish @forkable-co/tokens
+        run: pnpm --filter @forkable-co/tokens publish --no-git-checks --access restricted
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish @forkable-co/ui
+        run: pnpm --filter @forkable-co/ui publish --no-git-checks --access restricted
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

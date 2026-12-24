@@ -1,5 +1,5 @@
 {
-  "name": "@0/tokens",
+  "name": "@forkable-co/tokens",
   "version": "0.3.0",
   "description": "The 0 suite design-token contract: themeable CSS custom properties with light + dark defaults.",
   "license": "MPL-2.0",
@@ -18,6 +18,9 @@
   "sideEffects": [
     "*.css"
   ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "files": [
     "tokens.css",
     "example-skin.css",

@@ -1,5 +1,5 @@
 {
-  "name": "@0/i18n",
+  "name": "@forkable-co/i18n",
   "version": "0.1.0",
   "description": "The 0 suite TypeScript i18n runtime: reads the 0-i18n TSV catalogs (locale→base→English, CLDR plurals via Intl.PluralRules, placeholders). Catalog data lives in the 0-i18n repo, embedded at build time.",
   "license": "MPL-2.0",
