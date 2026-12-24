@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "packageManager": "pnpm@10.32.1",
-  "description": "Shared frontend substrate for the 0 suite: @0/tokens and @0/ui.",
+  "description": "Shared frontend substrate for the 0 suite: @forkable-co/tokens and @forkable-co/ui.",
   "license": "MPL-2.0",
   "repository": {
     "type": "git",

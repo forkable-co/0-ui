@@ -1,5 +1,5 @@
 /**
- * @0/i18n — the TypeScript i18n runtime for the 0 suite.
+ * @forkable-co/i18n — the TypeScript i18n runtime for the 0 suite.
  *
  * The catalog **data** lives in the {@link https://github.com/forkable-co/0-i18n | 0-i18n} repo;
  * this package is the **code** that reads it (ADR 0002 there). An app embeds the catalogs at build

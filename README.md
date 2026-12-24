@@ -12,34 +12,52 @@ guarantee the mechanics and the token vocabulary; each app supplies its brand.
 
 | Package | Status | What |
 |---|---|---|
-| [`@0/tokens`](./packages/tokens) | **v0.3** | The design-token contract — themeable CSS custom properties, light + dark. Framework-agnostic. |
-| [`@0/ui`](./packages/ui) | **v0.1** | React components (Select, DatePicker) on headless [Base UI](https://base-ui.com) primitives, styled with the tokens. Consumed as source, per-app skinned. |
-| [`@0/i18n`](./packages/i18n) | **v0.1** | TypeScript i18n runtime — reads the [`0-i18n`](https://github.com/forkable-co/0-i18n) TSV catalogs (locale→base→English, CLDR plurals, placeholders). Framework-agnostic; catalog data embedded at build time. Mirrors `zero-i18n` in `0-libs`. |
+| [`@forkable-co/tokens`](./packages/tokens) | **v0.3** | The design-token contract — themeable CSS custom properties, light + dark. Framework-agnostic. |
+| [`@forkable-co/ui`](./packages/ui) | **v0.2** | React component kit — Button, Field/TextField/Textarea, Dialog, Chip, Spinner, Select, DatePicker, AppSwitcher, SuiteHeader — on headless [Base UI](https://base-ui.com) primitives, styled from the tokens. Built to `dist` (ESM + types), per-app skinned. |
+| [`@forkable-co/i18n`](./packages/i18n) | **v0.1** | TypeScript i18n runtime — reads the [`0-i18n`](https://github.com/forkable-co/0-i18n) TSV catalogs (locale→base→English, CLDR plurals, placeholders). Framework-agnostic; catalog data embedded at build time. Mirrors `zero-i18n` in `0-libs`. |
 
 Design rationale and the full plan: `0-contrib/docs/0-ui-design.md`.
 
 ## Consuming it
 
-`@0/tokens` is just CSS, so apps take it two ways:
+Both packages are published to **GitHub Packages** under the `@forkable-co`
+scope. Point the scope at the registry once (per consumer repo + CI), with a
+token that has `read:packages`:
 
-- **Build-step apps (React/pnpm):** add it as a git dependency
-  pinned to a `0-ui` rev — the same governance as `0-libs` crates (a bump is
-  its own PR), so no package registry is required:
+```ini
+# .npmrc
+@forkable-co:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+- **Build-step apps (React/pnpm):** depend on the versioned packages.
 
   ```jsonc
   // package.json
   "dependencies": {
-    "@0/tokens": "github:forkable-co/0-ui#<rev>&path:packages/tokens"
+    "@forkable-co/tokens": "^0.3.0",
+    "@forkable-co/ui": "^0.2.0"
   }
   ```
 
-- **No-build apps (vanilla, server-served):** vendor
-  `packages/tokens/tokens.css` into the app and record the `0-ui` rev it came
-  from; re-sync on a bump.
+  ```ts
+  // entry: tokens first (defines the variables), then the component styles
+  import "@forkable-co/tokens/tokens.css";
+  import "@forkable-co/ui/ui.css";
+  import { Button, Dialog, Field, TextField } from "@forkable-co/ui";
+  ```
 
-> The registry question (git-dep vs GitHub Packages vs public npm) is still
-> open per the design doc; git-dep-by-rev is the default because it mirrors
-> `0-libs` and needs no registry.
+  A per-app brand layer (its `:root` overrides of the BRAND token group) is
+  loaded *between* the two CSS imports and flows through every component.
+
+- **No-build apps (vanilla, server-served):** the gateway and other static
+  shells can't import the React package, so they carry the compiled
+  `@forkable-co/tokens/tokens.css` + `@forkable-co/ui/ui.css` as served assets,
+  recording the version they came from; re-sync on a bump.
+
+Releases are tag-driven: bump the package `version`(s) and push a `vX.Y.Z` tag
+— the `release` workflow builds and publishes both packages (a bump is its own
+PR, the same governance as the `0-libs` crates).
 
 ## Develop
 

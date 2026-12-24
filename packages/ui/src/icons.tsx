@@ -1,4 +1,4 @@
-// Internal icons for @0/ui, so the package carries no dependency on any app's
+// Internal icons for @forkable-co/ui, so the package carries no dependency on any app's
 // icon set. All are presentational (aria-hidden); they inherit `currentColor`.
 
 export function AppsIcon() {

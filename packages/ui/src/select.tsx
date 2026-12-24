@@ -1,7 +1,7 @@
 // Select — a styled dropdown built on Base UI's headless Select primitive.
 // Base UI owns the mechanics (open state, anchored positioning, keyboard nav,
-// typeahead, focus and ARIA listbox/option roles); @0/ui owns the look, drawn
-// entirely from @0/tokens. Replaces the native <select>, whose option popup
+// typeahead, focus and ARIA listbox/option roles); @forkable-co/ui owns the look, drawn
+// entirely from @forkable-co/tokens. Replaces the native <select>, whose option popup
 // can't be styled.
 import type { ReactNode } from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";

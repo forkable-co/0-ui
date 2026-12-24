@@ -1,7 +1,7 @@
 // DatePicker — a calendar popover. Base UI has no calendar primitive, so the
 // overlay (anchored positioning, focus management, outside-dismiss, Escape) is
-// Base UI's Popover; the calendar grid and its keyboard model are @0/ui's,
-// styled from @0/tokens. Replaces <input type="date">, whose popup is browser
+// Base UI's Popover; the calendar grid and its keyboard model are @forkable-co/ui's,
+// styled from @forkable-co/tokens. Replaces <input type="date">, whose popup is browser
 // chrome that CSS can't touch.
 //
 // i18n-neutral: the host passes `locale` (for month/weekday formatting and the

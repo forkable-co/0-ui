@@ -1,7 +1,7 @@
 // AppSwitcher — the cross-product launcher (the suite's "waffle" menu), built on
 // Base UI's headless Menu. Base UI owns the mechanics (open state, anchored
-// positioning, keyboard nav, focus, ARIA menu roles); @0/ui owns the look, drawn
-// from @0/tokens.
+// positioning, keyboard nav, focus, ARIA menu roles); @forkable-co/ui owns the look, drawn
+// from @forkable-co/tokens.
 //
 // Presentational only: an app passes the products the current org is *entitled* to
 // (from id0 — see 0-contrib docs/platform-identity-and-shell.md) as `apps`, and the

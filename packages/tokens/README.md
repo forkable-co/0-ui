@@ -1,4 +1,4 @@
-# @0/tokens
+# @forkable-co/tokens
 
 The 0 suite's design-token contract — one CSS file of custom properties with
 light defaults and automatic dark via `prefers-color-scheme`. It is the shared
@@ -13,7 +13,7 @@ server-rendered page, or a vanilla HTML/JS UI, with no build step.
 
 ```css
 /* Import once, high in your cascade. */
-@import "@0/tokens/tokens.css";
+@import "@forkable-co/tokens/tokens.css";
 ```
 
 or, in a no-build app, link the file directly:
