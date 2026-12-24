@@ -20,23 +20,18 @@ Design rationale and the full plan: `0-contrib/docs/0-ui-design.md`.
 
 ## Consuming it
 
-Both packages are published to **GitHub Packages** under the `@forkable-co`
-scope. Point the scope at the registry once (per consumer repo + CI), with a
-token that has `read:packages`:
+Both packages are published **public to npmjs.org** under the `@forkable-co`
+scope. Installs are anonymous — no `.npmrc` and no token, so the suite's public
+apps stay clone-and-build. (GitHub Packages npm was ruled out: it needs a PAT to
+install even public packages, which breaks that.)
 
-```ini
-# .npmrc
-@forkable-co:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-- **Build-step apps (React/pnpm):** depend on the versioned packages.
+- **Build-step apps (React/pnpm):** just depend on the versioned packages.
 
   ```jsonc
   // package.json
   "dependencies": {
-    "@forkable-co/tokens": "^0.3.0",
-    "@forkable-co/ui": "^0.2.0"
+    "@forkable-co/tokens": "^0.3.1",
+    "@forkable-co/ui": "^0.2.1"
   }
   ```
 

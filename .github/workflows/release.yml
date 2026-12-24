@@ -1,8 +1,13 @@
 name: release
 
-# Tag-driven publish of @forkable-co/tokens + @forkable-co/ui to GitHub Packages.
-# Tag the repo `vX.Y.Z` to cut a release; the package versions are read from each
-# package.json (bump those in the same commit as the tag).
+# Tag-driven publish of @forkable-co/tokens + @forkable-co/ui to the public npm
+# registry (npmjs.org). Published public so the suite's public apps (word0, grid0)
+# stay clone-and-build with no token — GitHub Packages npm can't do that (it needs
+# a PAT even for public installs). Tag the repo `vX.Y.Z` to cut a release; package
+# versions are read from each package.json (bump those in the same commit as the tag).
+#
+# Requires an npmjs automation token in the `NPM_TOKEN` repo secret, and the
+# `@forkable-co` scope/org owned on npmjs.
 on:
   push:
     tags:
@@ -10,7 +15,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   publish:
@@ -22,16 +26,16 @@ jobs:
         with:
           node-version: "20"
           cache: pnpm
-          registry-url: "https://npm.pkg.github.com"
+          registry-url: "https://registry.npmjs.org"
           scope: "@forkable-co"
       - run: pnpm install --frozen-lockfile
       - name: Build @forkable-co/ui
         run: pnpm --filter @forkable-co/ui build
       - name: Publish @forkable-co/tokens
-        run: pnpm --filter @forkable-co/tokens publish --no-git-checks --access restricted
+        run: pnpm --filter @forkable-co/tokens publish --no-git-checks --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Publish @forkable-co/ui
-        run: pnpm --filter @forkable-co/ui publish --no-git-checks --access restricted
+        run: pnpm --filter @forkable-co/ui publish --no-git-checks --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -8,15 +8,15 @@ app by overriding the token variables, not by forking components.
 
 ## Install
 
-`@forkable-co/ui` is published to GitHub Packages under the `@forkable-co` scope,
-built to `dist` (ESM + type declarations). Point the scope at the registry (see
-the repo root `.npmrc`) and depend on the versioned package.
+`@forkable-co/ui` is published public to npmjs.org under the `@forkable-co` scope,
+built to `dist` (ESM + type declarations). No registry config or token needed —
+just depend on the versioned package.
 
 ```jsonc
 // package.json
 "dependencies": {
-  "@forkable-co/tokens": "^0.3.0",
-  "@forkable-co/ui": "^0.2.0"
+  "@forkable-co/tokens": "^0.3.1",
+  "@forkable-co/ui": "^0.2.1"
 }
 ```
 
