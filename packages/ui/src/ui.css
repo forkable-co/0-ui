@@ -107,7 +107,9 @@
 
 /* ───────────────── Select popup ───────────────── */
 .ui-select-positioner {
-  z-index: 50;
+  /* Above .ui-dialog (z-index 51) so a Select opened inside a dialog renders in
+     front of it, not behind. */
+  z-index: 60;
 }
 .ui-select-menu {
   box-sizing: border-box;
@@ -178,7 +180,9 @@
 }
 
 .ui-cal-positioner {
-  z-index: 50;
+  /* Above .ui-dialog (z-index 51) so a DatePicker opened inside a dialog renders
+     in front of it, not behind. */
+  z-index: 60;
 }
 .ui-cal {
   box-sizing: border-box;
