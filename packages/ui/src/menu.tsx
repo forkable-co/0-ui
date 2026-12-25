@@ -19,6 +19,7 @@
 // Triggers stay unstyled (the app owns them — a ribbon button, an avatar, …).
 import type { ComponentProps, ReactNode } from "react";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
+import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import { CheckIcon, ChevronIcon } from "./icons";
 
 type PositionerProps = ComponentProps<typeof BaseMenu.Positioner>;
@@ -160,5 +161,53 @@ export const Menu = {
   RadioGroup: BaseMenu.RadioGroup,
   RadioItem,
   SubmenuRoot: BaseMenu.SubmenuRoot,
+  SubmenuTrigger,
+};
+
+// ContextMenu — the same styled popup, opened by right-click (or long-press)
+// anywhere inside its Trigger area and anchored at the pointer. Base UI's
+// ContextMenu shares the Menu item parts, so the look (`.ui-menu*`) and every
+// item/separator/submenu below are identical to Menu — only the trigger differs.
+//
+//   <ContextMenu.Root>
+//     <ContextMenu.Trigger>…the right-clickable area…</ContextMenu.Trigger>
+//     <ContextMenu.Content>
+//       <ContextMenu.Item onClick={…}>Insert row above</ContextMenu.Item>
+//       <ContextMenu.Item danger onClick={…}>Delete row</ContextMenu.Item>
+//     </ContextMenu.Content>
+//   </ContextMenu.Root>
+
+export type ContextMenuContentProps = {
+  children: ReactNode;
+  className?: string;
+};
+
+function ContextMenuContent({ children, className }: ContextMenuContentProps) {
+  return (
+    <BaseContextMenu.Portal>
+      <BaseContextMenu.Positioner className="ui-menu-positioner">
+        <BaseContextMenu.Popup className={`ui-menu${className ? ` ${className}` : ""}`}>
+          {children}
+        </BaseContextMenu.Popup>
+      </BaseContextMenu.Positioner>
+    </BaseContextMenu.Portal>
+  );
+}
+
+/** Styled Base UI ContextMenu (right-click, pointer-anchored). Items, separators
+ *  and submenus are the same styled parts as `Menu`; `Content` bundles the
+ *  portal, positioner and popup. */
+export const ContextMenu = {
+  Root: BaseContextMenu.Root,
+  Trigger: BaseContextMenu.Trigger,
+  Content: ContextMenuContent,
+  Item,
+  Separator,
+  Group: BaseContextMenu.Group,
+  GroupLabel,
+  CheckboxItem,
+  RadioGroup: BaseContextMenu.RadioGroup,
+  RadioItem,
+  SubmenuRoot: BaseContextMenu.SubmenuRoot,
   SubmenuTrigger,
 };

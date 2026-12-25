@@ -22,13 +22,14 @@ export { Slider } from "./slider";
 export type { SliderProps } from "./slider";
 export { Dialog, DialogClose } from "./dialog";
 export type { DialogProps } from "./dialog";
-export { Menu } from "./menu";
+export { Menu, ContextMenu } from "./menu";
 export type {
   MenuContentProps,
   MenuItemProps,
   MenuCheckboxItemProps,
   MenuRadioItemProps,
   MenuSubmenuTriggerProps,
+  ContextMenuContentProps,
 } from "./menu";
 
 export { Select } from "./select";
