@@ -8,6 +8,10 @@ name: release
 #
 # Requires an npmjs automation token in the `NPM_TOKEN` repo secret, and the
 # `@forkable-co` scope/org owned on npmjs.
+#
+# Each package publishes only when its package.json version is not yet on npm, so a
+# tag that bumps one package (e.g. ui-only) doesn't abort on the other's unchanged,
+# already-published version.
 on:
   push:
     tags:
@@ -32,10 +36,22 @@ jobs:
       - name: Build @forkable-co/ui
         run: pnpm --filter @forkable-co/ui build
       - name: Publish @forkable-co/tokens
-        run: pnpm --filter @forkable-co/tokens publish --no-git-checks --access public
+        run: |
+          version=$(node -p "require('./packages/tokens/package.json').version")
+          if npm view "@forkable-co/tokens@${version}" version >/dev/null 2>&1; then
+            echo "@forkable-co/tokens@${version} already on npm — skipping"
+          else
+            pnpm --filter @forkable-co/tokens publish --no-git-checks --access public
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Publish @forkable-co/ui
-        run: pnpm --filter @forkable-co/ui publish --no-git-checks --access public
+        run: |
+          version=$(node -p "require('./packages/ui/package.json').version")
+          if npm view "@forkable-co/ui@${version}" version >/dev/null 2>&1; then
+            echo "@forkable-co/ui@${version} already on npm — skipping"
+          else
+            pnpm --filter @forkable-co/ui publish --no-git-checks --access public
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
