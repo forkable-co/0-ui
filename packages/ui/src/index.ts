@@ -10,11 +10,29 @@ export { Chip } from "./chip";
 export type { ChipProps, ChipTone } from "./chip";
 export { Field, TextField, Textarea } from "./field";
 export type { FieldProps, TextFieldProps, TextareaProps } from "./field";
+export { Checkbox } from "./checkbox";
+export type { CheckboxProps } from "./checkbox";
+export { RadioGroup } from "./radio";
+export type { RadioGroupProps, RadioOption } from "./radio";
+export { ColorField } from "./color-field";
+export type { ColorFieldProps } from "./color-field";
+export { FileField } from "./file-field";
+export type { FileFieldProps } from "./file-field";
+export { Slider } from "./slider";
+export type { SliderProps } from "./slider";
 export { Dialog, DialogClose } from "./dialog";
 export type { DialogProps } from "./dialog";
+export { Menu } from "./menu";
+export type {
+  MenuContentProps,
+  MenuItemProps,
+  MenuCheckboxItemProps,
+  MenuRadioItemProps,
+  MenuSubmenuTriggerProps,
+} from "./menu";
 
 export { Select } from "./select";
-export type { SelectOption, SelectProps } from "./select";
+export type { SelectOption, SelectOptionGroup, SelectProps } from "./select";
 export { DatePicker } from "./date-picker";
 export type { DatePickerProps, DatePickerLabels } from "./date-picker";
 export { AppSwitcher } from "./app-switcher";

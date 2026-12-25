@@ -15,10 +15,22 @@ export type SelectOption = {
   disabled?: boolean;
 };
 
+/** A labelled set of options, rendered as an ARIA option group (the styled
+ *  equivalent of a native `<optgroup>`). */
+export type SelectOptionGroup = {
+  label: ReactNode;
+  options: SelectOption[];
+};
+
+function isGroup(o: SelectOption | SelectOptionGroup): o is SelectOptionGroup {
+  return (o as SelectOptionGroup).options !== undefined;
+}
+
 export type SelectProps = {
   value: string;
   onChange: (value: string) => void;
-  options: SelectOption[];
+  /** Flat options, or groups of options (grouped renders ARIA option groups). */
+  options: SelectOption[] | SelectOptionGroup[];
   className?: string;
   placeholder?: string;
   ariaLabel?: string;
@@ -37,7 +49,26 @@ export function Select({
   variant = "default",
   disabled,
 }: SelectProps) {
-  const selected = options.find((o) => o.value === value) ?? null;
+  const grouped = options.length > 0 && isGroup(options[0]);
+  const flat: SelectOption[] = grouped
+    ? (options as SelectOptionGroup[]).flatMap((g) => g.options)
+    : (options as SelectOption[]);
+  const selected = flat.find((o) => o.value === value) ?? null;
+
+  const renderOption = (o: SelectOption) => (
+    <BaseSelect.Item
+      key={o.value}
+      value={o.value}
+      disabled={o.disabled}
+      className="ui-select-opt"
+    >
+      {o.dot !== undefined && <span className="ui-dot" style={{ background: o.dot }} />}
+      <BaseSelect.ItemText className="ui-select-opt-text">{o.label}</BaseSelect.ItemText>
+      <BaseSelect.ItemIndicator className="ui-select-check">
+        <CheckIcon />
+      </BaseSelect.ItemIndicator>
+    </BaseSelect.Item>
+  );
 
   return (
     <BaseSelect.Root
@@ -69,24 +100,16 @@ export function Select({
           alignItemWithTrigger={false}
         >
           <BaseSelect.Popup className="ui-select-menu">
-            {options.map((o) => (
-              <BaseSelect.Item
-                key={o.value}
-                value={o.value}
-                disabled={o.disabled}
-                className="ui-select-opt"
-              >
-                {o.dot !== undefined && (
-                  <span className="ui-dot" style={{ background: o.dot }} />
-                )}
-                <BaseSelect.ItemText className="ui-select-opt-text">
-                  {o.label}
-                </BaseSelect.ItemText>
-                <BaseSelect.ItemIndicator className="ui-select-check">
-                  <CheckIcon />
-                </BaseSelect.ItemIndicator>
-              </BaseSelect.Item>
-            ))}
+            {grouped
+              ? (options as SelectOptionGroup[]).map((g, i) => (
+                  <BaseSelect.Group key={i} className="ui-select-group">
+                    <BaseSelect.GroupLabel className="ui-select-group-label">
+                      {g.label}
+                    </BaseSelect.GroupLabel>
+                    {g.options.map(renderOption)}
+                  </BaseSelect.Group>
+                ))
+              : (options as SelectOption[]).map(renderOption)}
           </BaseSelect.Popup>
         </BaseSelect.Positioner>
       </BaseSelect.Portal>
