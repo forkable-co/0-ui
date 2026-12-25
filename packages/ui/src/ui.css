@@ -793,3 +793,344 @@
   gap: 10px;
   margin-top: 20px;
 }
+
+/* ═════════════════════════ Checkbox ═════════════════════════ */
+.ui-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ui-check.is-disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ui-check-box {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  padding: 0;
+  color: var(--on-accent);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  cursor: inherit;
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.ui-check-box:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-check-box[data-checked],
+.ui-check-box[data-indeterminate] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.ui-check-box[data-disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.ui-check-ind {
+  display: inline-flex;
+  color: var(--on-accent);
+}
+.ui-check-label {
+  min-width: 0;
+}
+
+/* ═════════════════════════ RadioGroup ═════════════════════════ */
+.ui-radiogroup {
+  display: flex;
+  gap: 10px 18px;
+}
+.ui-radiogroup--vertical {
+  flex-direction: column;
+}
+.ui-radiogroup--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ui-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ui-radio.is-disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ui-radio-btn {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  cursor: inherit;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.ui-radio-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-radio-btn[data-checked] {
+  border-color: var(--accent);
+}
+.ui-radio-ind {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ═════════════════════════ Menu ═════════════════════════ */
+.ui-menu-positioner {
+  /* Above .ui-dialog (z-index 51) so a menu opened inside a dialog renders in
+     front of it, not behind. */
+  z-index: 60;
+}
+.ui-menu {
+  box-sizing: border-box;
+  min-width: 180px;
+  max-height: min(var(--available-height, 420px), 420px);
+  overflow-y: auto;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  transform-origin: var(--transform-origin);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.ui-menu[data-starting-style],
+.ui-menu[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.ui-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 9px;
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  user-select: none;
+  scroll-margin: 4px;
+}
+.ui-menu-item[data-highlighted] {
+  outline: none;
+  background: var(--surface-3);
+}
+.ui-menu-item[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.ui-menu-item--danger {
+  color: var(--danger);
+}
+.ui-menu-item--danger[data-highlighted] {
+  background: var(--danger-weak);
+  color: var(--danger);
+}
+.ui-menu-item-ic,
+.ui-menu-item-check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.ui-menu-item-check {
+  color: var(--accent);
+}
+.ui-menu-item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-menu-item-sub-chev {
+  display: inline-flex;
+  flex: none;
+  color: var(--faint);
+  transform: rotate(-90deg);
+}
+.ui-menu-sep {
+  height: 1px;
+  margin: 5px 0;
+  background: var(--line);
+  border: 0;
+}
+.ui-menu-group-label {
+  padding: 6px 9px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+}
+
+/* ═════════════════════════ ColorField ═════════════════════════ */
+.ui-color {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 40px;
+  height: 34px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.ui-color:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-color-input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.ui-color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.ui-color-input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 3px;
+}
+.ui-color-input::-moz-color-swatch {
+  border: 0;
+  border-radius: 3px;
+}
+
+/* ═════════════════════════ FileField ═════════════════════════ */
+.ui-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ui-file.is-disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ui-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ui-file-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.ui-file:hover .ui-file-btn {
+  background: var(--surface-3);
+}
+.ui-file-input:focus-visible + .ui-file-btn {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-file-name {
+  max-width: 220px;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ═════════════════════════ Slider ═════════════════════════ */
+.ui-slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.ui-slider[data-disabled] {
+  opacity: 0.55;
+}
+.ui-slider-control {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  cursor: pointer;
+  touch-action: none;
+}
+.ui-slider-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  background: var(--surface-3);
+  border-radius: 999px;
+}
+.ui-slider-ind {
+  position: absolute;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+.ui-slider-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.ui-slider-thumb:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-slider-value {
+  flex: none;
+  min-width: 2.5em;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-align: right;
+}
