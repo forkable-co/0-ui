@@ -4,6 +4,12 @@
 // (and make sure @forkable-co/tokens is loaded first, so the CSS variables resolve).
 export { Button } from "./button";
 export type { ButtonProps, ButtonVariant, ButtonSize } from "./button";
+export { IconButton } from "./icon-button";
+export type { IconButtonProps, IconButtonSize } from "./icon-button";
+export { ToolbarButton } from "./toolbar-button";
+export type { ToolbarButtonProps } from "./toolbar-button";
+export { Swatch } from "./swatch";
+export type { SwatchProps } from "./swatch";
 export { Spinner } from "./spinner";
 export type { SpinnerProps } from "./spinner";
 export { Chip } from "./chip";

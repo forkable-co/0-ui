@@ -589,6 +589,18 @@
   background: var(--danger-weak);
   border-color: var(--danger);
 }
+/* link — looks like a hyperlink, behaves like a button */
+.ui-btn--link {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent);
+  padding-left: 2px;
+  padding-right: 2px;
+}
+.ui-btn--link:hover:not(:disabled):not([data-loading]) {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
 
 /* ═════════════════════════ Spinner ═════════════════════════ */
 .ui-spin {
@@ -641,6 +653,202 @@
 .ui-chip--danger {
   background: var(--danger-weak);
   color: var(--danger);
+}
+
+/* ═════════════════════════ IconButton ═════════════════════════ */
+/* Square, icon-only button for toolbars and dense chrome. */
+.ui-iconbtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease,
+    box-shadow 0.12s ease, opacity 0.12s ease;
+}
+.ui-iconbtn--sm {
+  width: 24px;
+  height: 24px;
+  font-size: 15px;
+}
+.ui-iconbtn--md {
+  width: 30px;
+  height: 30px;
+  font-size: 17px;
+}
+.ui-iconbtn--lg {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+.ui-iconbtn-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+}
+.ui-iconbtn-ic svg {
+  width: 100%;
+  height: 100%;
+}
+.ui-iconbtn:hover:not(:disabled):not([data-loading]) {
+  background: var(--surface-2);
+}
+.ui-iconbtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-iconbtn[data-pressed] {
+  background: var(--accent-weak);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.ui-iconbtn:disabled,
+.ui-iconbtn[data-loading] {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* ═════════════════════════ ToolbarButton ═════════════════════════ */
+/* Ribbon workhorse: icon + label, compact or big, optional caret. */
+.ui-tbtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease,
+    box-shadow 0.12s ease, opacity 0.12s ease;
+}
+.ui-tbtn--sm {
+  padding: 3px 7px;
+  font-size: 12.5px;
+}
+.ui-tbtn--md {
+  padding: 5px 9px;
+  font-size: 13.5px;
+}
+.ui-tbtn--big {
+  flex-direction: column;
+  gap: 3px;
+  justify-content: center;
+  min-width: 56px;
+  padding: 6px 8px;
+}
+.ui-tbtn-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.ui-tbtn-ic svg {
+  display: block;
+}
+.ui-tbtn--big .ui-tbtn-ic {
+  font-size: 20px;
+}
+.ui-tbtn-label {
+  display: inline-block;
+}
+.ui-tbtn--big .ui-tbtn-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+.ui-tbtn-caret {
+  font-size: 9px;
+  line-height: 1;
+  color: var(--muted);
+  margin-left: 1px;
+}
+.ui-tbtn:hover:not(:disabled):not([data-loading]) {
+  background: var(--surface-2);
+}
+.ui-tbtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-tbtn[data-pressed],
+.ui-tbtn[data-open] {
+  background: var(--accent-weak);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.ui-tbtn[data-pressed] .ui-tbtn-label,
+.ui-tbtn[data-pressed] .ui-tbtn-caret {
+  color: inherit;
+}
+.ui-tbtn:disabled,
+.ui-tbtn[data-loading] {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* ═════════════════════════ Swatch ═════════════════════════ */
+/* Square colour-fill or glyph cell for colour pickers and symbol grids. */
+.ui-swatch {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+.ui-swatch--sm {
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+}
+.ui-swatch--md {
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+}
+.ui-swatch--color {
+  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.ui-swatch:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.ui-swatch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-swatch[data-selected] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.ui-swatch:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* ═════════════════════════ Field / Input ═════════════════════════ */
