@@ -6,6 +6,7 @@ import type {
   InputHTMLAttributes,
   TextareaHTMLAttributes,
   ReactNode,
+  Ref,
 } from "react";
 import { useId } from "react";
 
@@ -51,20 +52,24 @@ export function Field({ label, hint, error, children, className }: FieldProps) {
 
 export type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className"> & {
   className?: string;
+  /** Forwarded to the underlying <input> (e.g. to focus or select it). */
+  ref?: Ref<HTMLInputElement>;
 };
 
-export function TextField({ className, type = "text", ...rest }: TextFieldProps) {
+export function TextField({ className, type = "text", ref, ...rest }: TextFieldProps) {
   return (
-    <input type={type} className={`ui-input${className ? ` ${className}` : ""}`} {...rest} />
+    <input ref={ref} type={type} className={`ui-input${className ? ` ${className}` : ""}`} {...rest} />
   );
 }
 
 export type TextareaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "className"> & {
   className?: string;
+  /** Forwarded to the underlying <textarea> (e.g. to focus or select it). */
+  ref?: Ref<HTMLTextAreaElement>;
 };
 
-export function Textarea({ className, rows = 4, ...rest }: TextareaProps) {
+export function Textarea({ className, rows = 4, ref, ...rest }: TextareaProps) {
   return (
-    <textarea rows={rows} className={`ui-input ui-textarea${className ? ` ${className}` : ""}`} {...rest} />
+    <textarea ref={ref} rows={rows} className={`ui-input ui-textarea${className ? ` ${className}` : ""}`} {...rest} />
   );
 }
