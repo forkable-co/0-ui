@@ -947,6 +947,33 @@
   border-radius: calc(var(--r-sm) - 2px);
   box-shadow: var(--shadow-xs);
 }
+
+/* vertical line — a stacked nav rail with a left accent bar (variant "line" only;
+   Base UI sets data-orientation on the root and the list). */
+.ui-tabs--line[data-orientation="vertical"] .ui-tabs-list,
+.ui-tabs--line .ui-tabs-list[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  border-bottom: none;
+}
+.ui-tabs--line[data-orientation="vertical"] .ui-tab {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+}
+.ui-tabs--line[data-orientation="vertical"] .ui-tab[data-selected] {
+  background: var(--surface-2);
+}
+.ui-tabs--line[data-orientation="vertical"] .ui-tabs-indicator {
+  left: 0;
+  width: 2px;
+  bottom: auto;
+  top: var(--active-tab-top);
+  height: var(--active-tab-height);
+  background: var(--accent);
+}
 @media (prefers-reduced-motion: reduce) {
   .ui-tabs-indicator {
     transition: none;
