@@ -17,6 +17,7 @@ export type TabItem = {
 };
 
 export type TabsVariant = "line" | "segmented";
+export type TabsOrientation = "horizontal" | "vertical";
 
 export type TabsProps = {
   /** The tabs, in order. */
@@ -27,6 +28,8 @@ export type TabsProps = {
   onValueChange: (value: string) => void;
   /** "line" (underline, default) or "segmented" (raised segment on a track). */
   variant?: TabsVariant;
+  /** "horizontal" (default) or "vertical" (a stacked nav rail; "line" only). */
+  orientation?: TabsOrientation;
   /** Accessible name for the tablist. */
   label?: string;
   className?: string;
@@ -37,6 +40,7 @@ export function Tabs({
   value,
   onValueChange,
   variant = "line",
+  orientation = "horizontal",
   label,
   className,
 }: TabsProps) {
@@ -44,6 +48,7 @@ export function Tabs({
     <BaseTabs.Root
       value={value}
       onValueChange={(v) => onValueChange(String(v))}
+      orientation={orientation}
       className={`ui-tabs ui-tabs--${variant}${className ? ` ${className}` : ""}`}
     >
       <BaseTabs.List className="ui-tabs-list" aria-label={label}>
