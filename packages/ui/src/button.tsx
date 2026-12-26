@@ -1,7 +1,7 @@
 // Button — the suite's action control. Presentational (no Base UI needed): a
 // native <button> styled from @forkable-co/tokens, with variants, sizes, and a
 // built-in loading state that shows a spinner and disables interaction.
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { Spinner } from "./spinner";
 
 export type ButtonVariant = "primary" | "ghost" | "danger" | "link";
@@ -15,6 +15,8 @@ export type ButtonProps = {
   /** Leading icon (decorative). */
   icon?: ReactNode;
   children?: ReactNode;
+  /** Forwarded to the underlying <button> (e.g. to anchor a popup). */
+  ref?: Ref<HTMLButtonElement>;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
     className?: string;
   };
@@ -28,10 +30,12 @@ export function Button({
   className,
   disabled,
   type = "button",
+  ref,
   ...rest
 }: ButtonProps) {
   return (
     <button
+      ref={ref}
       type={type}
       className={`ui-btn ui-btn--${variant} ui-btn--${size}${className ? ` ${className}` : ""}`}
       disabled={disabled || loading}

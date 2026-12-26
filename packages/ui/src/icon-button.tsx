@@ -2,7 +2,7 @@
 // Presentational: a native <button> styled from @forkable-co/tokens, with a
 // toggle (`pressed`) state and a built-in loading spinner. `label` is required
 // and becomes the accessible name (there is no visible text) and the tooltip.
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { Spinner } from "./spinner";
 
 export type IconButtonSize = "sm" | "md" | "lg";
@@ -18,6 +18,8 @@ export type IconButtonProps = {
   loading?: boolean;
   size?: IconButtonSize;
   className?: string;
+  /** Forwarded to the underlying <button> (e.g. to anchor a popup). */
+  ref?: Ref<HTMLButtonElement>;
 } & Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   "className" | "aria-label" | "aria-pressed"
@@ -33,10 +35,12 @@ export function IconButton({
   disabled,
   type = "button",
   title,
+  ref,
   ...rest
 }: IconButtonProps) {
   return (
     <button
+      ref={ref}
       type={type}
       className={`ui-iconbtn ui-iconbtn--${size}${className ? ` ${className}` : ""}`}
       aria-label={label}
