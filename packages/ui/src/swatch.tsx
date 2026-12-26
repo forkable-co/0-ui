@@ -4,7 +4,7 @@
 // `children` for a glyph/character cell (e.g. a symbol, or a "none" marker).
 // Presentational: a native <button> styled from @forkable-co/tokens. `label`
 // is required and becomes the accessible name and tooltip.
-import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
+import type { ButtonHTMLAttributes, CSSProperties, ReactNode, Ref } from "react";
 
 export type SwatchProps = {
   /** CSS colour for a colour cell. Omit when using `children` for a glyph. */
@@ -17,6 +17,8 @@ export type SwatchProps = {
   selected?: boolean;
   size?: "sm" | "md";
   className?: string;
+  /** Forwarded to the underlying <button> (e.g. to anchor a popup). */
+  ref?: Ref<HTMLButtonElement>;
 } & Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   "className" | "color" | "aria-label" | "aria-pressed" | "style"
@@ -33,11 +35,13 @@ export function Swatch({
   type = "button",
   title,
   style,
+  ref,
   ...rest
 }: SwatchProps) {
   const isColor = color !== undefined;
   return (
     <button
+      ref={ref}
       type={type}
       className={`ui-swatch ui-swatch--${size}${isColor ? " ui-swatch--color" : ""}${
         className ? ` ${className}` : ""

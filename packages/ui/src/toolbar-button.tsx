@@ -5,7 +5,7 @@
 //
 // A text-only toolbar toggle (e.g. "Aa", ".*") is valid: omit `icon` and pass the
 // text as children.
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { Spinner } from "./spinner";
 
 export type ToolbarButtonProps = {
@@ -29,6 +29,8 @@ export type ToolbarButtonProps = {
   loading?: boolean;
   size?: "sm" | "md";
   className?: string;
+  /** Forwarded to the underlying <button> (e.g. to anchor a popup). */
+  ref?: Ref<HTMLButtonElement>;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "aria-pressed">;
 
 export function ToolbarButton({
@@ -46,12 +48,14 @@ export function ToolbarButton({
   disabled,
   type = "button",
   title,
+  ref,
   ...rest
 }: ToolbarButtonProps) {
   const accessibleName = label ?? (typeof children === "string" ? children : undefined);
   const showLabel = !hideLabel && children != null;
   return (
     <button
+      ref={ref}
       type={type}
       className={`ui-tbtn ui-tbtn--${size}${big ? " ui-tbtn--big" : ""}${
         hasMenu ? " ui-tbtn--menu" : ""
