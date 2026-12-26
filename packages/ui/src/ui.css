@@ -851,6 +851,108 @@
   cursor: default;
 }
 
+/* ═════════════════════════ Tabs ═════════════════════════ */
+/* Controlled tab strip (variant "line") / segmented control ("segmented").
+   The active Indicator slides using Base UI's --active-tab-* custom props. */
+.ui-tabs-list {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ui-tab {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+.ui-tab:hover:not([data-disabled]):not([data-selected]) {
+  color: var(--ink);
+}
+.ui-tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+  border-radius: var(--r-sm);
+}
+.ui-tab[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.ui-tabs-indicator {
+  position: absolute;
+  pointer-events: none;
+  transition: left 0.18s ease, width 0.18s ease, top 0.18s ease, height 0.18s ease;
+}
+/* Before the first measurement Base UI leaves the vars unset; stay hidden. */
+.ui-tabs-indicator:not([style*="--active-tab-width"]) {
+  display: none;
+}
+
+/* line — underline tabs */
+.ui-tabs--line .ui-tabs-list {
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+}
+.ui-tabs--line .ui-tab {
+  padding: 8px 12px;
+  font-size: 13.5px;
+}
+.ui-tabs--line .ui-tab[data-selected] {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.ui-tabs--line .ui-tabs-indicator {
+  left: var(--active-tab-left);
+  width: var(--active-tab-width);
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* segmented — a raised active segment that slides along a track */
+.ui-tabs--segmented .ui-tabs-list {
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+}
+.ui-tabs--segmented .ui-tab {
+  flex: 1;
+  padding: 5px 12px;
+  font-size: 13px;
+  border-radius: calc(var(--r-sm) - 2px);
+}
+.ui-tabs--segmented .ui-tab[data-selected] {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.ui-tabs--segmented .ui-tabs-indicator {
+  left: var(--active-tab-left);
+  width: var(--active-tab-width);
+  top: var(--active-tab-top);
+  height: var(--active-tab-height);
+  background: var(--surface);
+  border-radius: calc(var(--r-sm) - 2px);
+  box-shadow: var(--shadow-xs);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-tabs-indicator {
+    transition: none;
+  }
+}
+
 /* ═════════════════════════ Field / Input ═════════════════════════ */
 .ui-field {
   display: block;
