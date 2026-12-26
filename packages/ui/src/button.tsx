@@ -4,7 +4,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Spinner } from "./spinner";
 
-export type ButtonVariant = "primary" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "ghost" | "danger" | "link";
 export type ButtonSize = "sm" | "md";
 
 export type ButtonProps = {
