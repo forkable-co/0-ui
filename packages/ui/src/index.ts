@@ -10,6 +10,8 @@ export { ToolbarButton } from "./toolbar-button";
 export type { ToolbarButtonProps } from "./toolbar-button";
 export { Swatch } from "./swatch";
 export type { SwatchProps } from "./swatch";
+export { Tabs } from "./tabs";
+export type { TabsProps, TabItem, TabsVariant } from "./tabs";
 export { Spinner } from "./spinner";
 export type { SpinnerProps } from "./spinner";
 export { Chip } from "./chip";
