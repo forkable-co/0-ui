@@ -13,7 +13,7 @@ guarantee the mechanics and the token vocabulary; each app supplies its brand.
 | Package | Status | What |
 |---|---|---|
 | [`@forkable-co/tokens`](./packages/tokens) | **v0.3** | The design-token contract — themeable CSS custom properties, light + dark. Framework-agnostic. |
-| [`@forkable-co/ui`](./packages/ui) | **v0.2** | React component kit — Button, Field/TextField/Textarea, Dialog, Chip, Spinner, Select, DatePicker, AppSwitcher, SuiteHeader — on headless [Base UI](https://base-ui.com) primitives, styled from the tokens. Built to `dist` (ESM + types), per-app skinned. |
+| [`@forkable-co/ui`](./packages/ui) | **v0.7** | React component kit — Button/IconButton/ToolbarButton, Field/TextField/Textarea, Checkbox/RadioGroup/Slider/ColorField/FileField, Dialog, Menu/ContextMenu, Select, DatePicker, Tabs, Chip, Spinner, Swatch, Card, List/ListRow, Breadcrumb, AppSwitcher, SuiteHeader — plus a Lucide icon set at `@forkable-co/ui/icons` — on headless [Base UI](https://base-ui.com) primitives, styled from the tokens. Built to `dist` (ESM + types), per-app skinned. |
 | [`@forkable-co/i18n`](./packages/i18n) | **v0.1** | TypeScript i18n runtime — reads the [`0-i18n`](https://github.com/forkable-co/0-i18n) TSV catalogs (locale→base→English, CLDR plurals, placeholders). Framework-agnostic; catalog data embedded at build time. Mirrors `zero-i18n` in `0-libs`. |
 
 Design rationale and the full plan: `0-contrib/docs/0-ui-design.md`.
@@ -31,7 +31,7 @@ install even public packages, which breaks that.)
   // package.json
   "dependencies": {
     "@forkable-co/tokens": "^0.3.1",
-    "@forkable-co/ui": "^0.2.1"
+    "@forkable-co/ui": "^0.7.0"
   }
   ```
 
@@ -39,7 +39,9 @@ install even public packages, which breaks that.)
   // entry: tokens first (defines the variables), then the component styles
   import "@forkable-co/tokens/tokens.css";
   import "@forkable-co/ui/ui.css";
-  import { Button, Dialog, Field, TextField } from "@forkable-co/ui";
+  import { Button, Dialog, Field, TextField, List, ListRow, Breadcrumb, Card } from "@forkable-co/ui";
+  // icons are the suite's single vocabulary — drawn from the kit, never inline SVG:
+  import { Folder, Trash2 } from "@forkable-co/ui/icons";
   ```
 
   A per-app brand layer (its `:root` overrides of the BRAND token group) is

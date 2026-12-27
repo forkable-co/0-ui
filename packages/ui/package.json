@@ -1,6 +1,6 @@
 {
   "name": "@forkable-co/ui",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "The 0 suite React component library: headless Base UI primitives, styled with @forkable-co/tokens.",
   "license": "MPL-2.0",
   "repository": {
@@ -16,6 +16,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./icons": {
+      "types": "./dist/icon-set.d.ts",
+      "import": "./dist/icon-set.js"
     },
     "./ui.css": "./dist/ui.css"
   },
@@ -36,7 +40,8 @@
     "prepack": "pnpm run build"
   },
   "dependencies": {
-    "@base-ui/react": "^1.6.0"
+    "@base-ui/react": "^1.6.0",
+    "lucide-react": "^1.96.0"
   },
   "peerDependencies": {
     "@forkable-co/tokens": ">=0.3.0",
