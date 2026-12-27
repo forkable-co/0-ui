@@ -1471,3 +1471,142 @@
   color: var(--muted);
   text-align: right;
 }
+
+/* Card — grouped content on a surface panel. */
+.ui-card {
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  color: var(--ink);
+}
+.ui-card--flush {
+  padding: 0;
+  overflow: hidden;
+}
+.ui-card--elevated {
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+}
+
+/* List + ListRow — a vertical list of rows (files, people, records). */
+.ui-list {
+  display: flex;
+  flex-direction: column;
+}
+.ui-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+}
+.ui-list-row:hover {
+  background: var(--surface-2);
+}
+.ui-list-row__lead {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+.ui-list-row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.ui-list-row__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button.ui-list-row__title,
+a.ui-list-row__title {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+button.ui-list-row__title:hover,
+a.ui-list-row__title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+button.ui-list-row__title:focus-visible,
+a.ui-list-row__title:focus-visible {
+  outline: none;
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-list-row__meta {
+  flex: none;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.ui-list-row__actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Breadcrumb — a hierarchical trail (e.g. a folder path). */
+.ui-crumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-crumbs__item {
+  display: inline-flex;
+  align-items: center;
+}
+.ui-crumbs__sep {
+  color: var(--faint);
+  margin: 0 3px;
+  user-select: none;
+}
+.ui-crumbs__crumb {
+  font-size: 13px;
+  color: var(--muted);
+}
+button.ui-crumbs__crumb,
+a.ui-crumbs__crumb {
+  background: none;
+  border: none;
+  padding: 2px 5px;
+  font: inherit;
+  text-decoration: none;
+  color: var(--muted);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+button.ui-crumbs__crumb:hover,
+a.ui-crumbs__crumb:hover {
+  color: var(--accent);
+}
+button.ui-crumbs__crumb:focus-visible,
+a.ui-crumbs__crumb:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.ui-crumbs__crumb--current {
+  padding: 2px 5px;
+  color: var(--ink);
+  font-weight: 600;
+}

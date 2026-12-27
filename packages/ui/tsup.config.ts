@@ -5,11 +5,17 @@ import { defineConfig } from "tsup";
 // consuming app provides, so the published package carries only our own code.
 // ui.css is copied verbatim by the build script (it's hand-authored, not bundled).
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: ["src/index.ts", "src/icon-set.tsx"],
   format: ["esm"],
   dts: true,
   sourcemap: true,
   clean: true,
   treeshake: true,
-  external: ["react", "react-dom", "@base-ui/react", "@forkable-co/tokens"],
+  external: [
+    "react",
+    "react-dom",
+    "@base-ui/react",
+    "@forkable-co/tokens",
+    "lucide-react",
+  ],
 });
