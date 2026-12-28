@@ -54,3 +54,5 @@ export { AppSwitcher } from "./app-switcher";
 export type { AppSwitcherProps, SuiteApp } from "./app-switcher";
 export { SuiteHeader } from "./suite-header";
 export type { SuiteHeaderProps, SuiteUser } from "./suite-header";
+export { Backstage } from "./backstage";
+export type { BackstageProps, BackstageSection } from "./backstage";
