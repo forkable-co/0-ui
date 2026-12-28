@@ -17,6 +17,9 @@ export type SuiteApp = {
   name: string;
   /** Where this product lives in the deployment, e.g. "/grid" or a full URL. */
   href: string;
+  /** Optional brand accent (any CSS colour) for this app's badge, so the apps don't
+   * all look alike. Omitted → the neutral theme accent. */
+  accent?: string;
 };
 
 export type AppSwitcherProps = {
@@ -61,7 +64,15 @@ export function AppSwitcher({
                     className={`ui-apps-item${isCurrent ? " is-current" : ""}`}
                     aria-current={isCurrent ? "page" : undefined}
                   >
-                    <span className="ui-apps-badge" aria-hidden="true">
+                    <span
+                      className="ui-apps-badge"
+                      aria-hidden="true"
+                      style={
+                        a.accent
+                          ? { background: a.accent, color: "#fff" }
+                          : undefined
+                      }
+                    >
                       {badge(a.name)}
                     </span>
                     <span className="ui-apps-name">{a.name}</span>
