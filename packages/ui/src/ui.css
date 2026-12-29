@@ -1696,3 +1696,129 @@ a.ui-crumbs__crumb:focus-visible {
   background: var(--surface);
   color: var(--ink);
 }
+
+/* Backstage content building blocks — the shared layout of every app's start screen
+   (greeting, "New" card grid, section heads, recents). Ported from word0 so all apps
+   read the same; tokens keep each app on its own accent. */
+.ui-backstage-greeting {
+  margin: 0 0 1.75rem;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.ui-backstage-sectionhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 1.5rem 0 0.9rem;
+}
+.ui-backstage-sectionhead h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.ui-backstage-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1.1rem;
+  max-width: 760px;
+}
+.ui-backstage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+.ui-backstage-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+.ui-backstage-card:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.ui-backstage-card-thumb {
+  position: relative;
+  aspect-ratio: 85 / 110;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+/* Default thumbnail: faint ruled lines so the tile reads as a page of text. */
+.ui-backstage-card-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 16% 18% auto 18%;
+  height: 46%;
+  background: repeating-linear-gradient(var(--line) 0 2px, transparent 2px 11px);
+  opacity: 0.6;
+}
+.ui-backstage-card:hover:not(:disabled) .ui-backstage-card-thumb {
+  border-color: var(--backstage-accent, var(--accent));
+  box-shadow: var(--shadow-md);
+}
+.ui-backstage-card-label {
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.ui-backstage-docs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ui-backstage-doc {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.7rem 0.55rem 0.8rem;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.ui-backstage-doc:hover {
+  background: var(--surface-3);
+}
+.ui-backstage-doc.is-active {
+  background: var(--accent-weak);
+}
+.ui-backstage-doc.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--backstage-accent, var(--accent));
+}
+.ui-backstage-doc-title {
+  color: var(--ink);
+}
+.ui-backstage-doc-meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+/* A row of pane actions (e.g. New / Open buttons). */
+.ui-backstage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
