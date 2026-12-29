@@ -36,6 +36,9 @@ export type BackstageProps = {
   backLabel?: string;
   /** Optional large greeting shown at the top of the pane (e.g. "Good afternoon"). */
   greeting?: ReactNode;
+  /** Optional app-specific controls pinned to the bottom of the rail, below the nav
+   *  (e.g. word0's Save / Download / Export actions). */
+  railFooter?: ReactNode;
   /** The content pane for the active section. */
   children: ReactNode;
   className?: string;
@@ -50,6 +53,7 @@ export function Backstage({
   onBack,
   backLabel = "Back",
   greeting,
+  railFooter,
   children,
   className,
 }: BackstageProps) {
@@ -87,6 +91,7 @@ export function Backstage({
             </button>
           ))}
         </div>
+        {railFooter && <div className="ui-backstage-railfooter">{railFooter}</div>}
       </nav>
       <main className="ui-backstage-main">
         {greeting != null && <h1 className="ui-backstage-greeting">{greeting}</h1>}
