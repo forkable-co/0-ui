@@ -68,3 +68,5 @@ export type {
   BackstageCardProps,
   BackstageDocProps,
 } from "./backstage";
+export { CyclingGreeting, periodForHour } from "./cycling-greeting";
+export type { CyclingGreetingProps, GreetingPeriod } from "./cycling-greeting";
