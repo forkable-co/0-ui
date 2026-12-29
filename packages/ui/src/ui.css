@@ -1734,6 +1734,11 @@ a.ui-crumbs__crumb:focus-visible {
   font-size: 2.4rem;
   font-weight: 800;
   letter-spacing: -0.03em;
+  /* Fixed line box so the cycling greeting doesn't jump vertically when the script
+     changes: CJK / Devanagari / Arabic have taller glyph metrics than Latin, and
+     without a set line-height each language would grow the row by a few px. 1.35 is
+     tall enough to clear every script we cycle without clipping. */
+  line-height: 1.35;
   color: var(--ink);
 }
 
