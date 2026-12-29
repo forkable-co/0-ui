@@ -1736,6 +1736,69 @@ a.ui-crumbs__crumb:focus-visible {
   letter-spacing: -0.03em;
   color: var(--ink);
 }
+
+/* CyclingGreeting — the live, multilingual greeting hero. Each phrase slowly fades in,
+   holds, then fades out over its whole cycle (duration set inline = the interval), so
+   languages cross-fade gently. A visually-hidden English label carries the a11y name. */
+.ui-cycling-greeting {
+  position: relative;
+  display: inline-block;
+}
+.ui-cycling-greeting-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.ui-cycling-greeting-word {
+  display: inline-block;
+  /* animation-duration is set inline (= the cycle interval). */
+  animation-name: ui-greeting-rise;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+  will-change: opacity, transform;
+}
+/* Fade + rise: enters rising from just below, holds, then drifts up and out. */
+@keyframes ui-greeting-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.4em);
+  }
+}
+@keyframes ui-greeting-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-cycling-greeting-word {
+    /* No long cross-fade; a short fade-in, then hold (overrides the inline duration). */
+    animation-name: ui-greeting-fade-in;
+    animation-duration: 300ms !important;
+    animation-timing-function: ease;
+  }
+}
 .ui-backstage-sectionhead {
   display: flex;
   align-items: baseline;
