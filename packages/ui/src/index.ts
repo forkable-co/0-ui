@@ -70,3 +70,5 @@ export type {
 } from "./backstage";
 export { CyclingGreeting, periodForHour } from "./cycling-greeting";
 export type { CyclingGreetingProps, GreetingPeriod } from "./cycling-greeting";
+export { mountSupportWidget, autoMountSupportWidget } from "./support-widget";
+export type { SupportWidgetConfig } from "./support-widget";
