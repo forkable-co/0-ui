@@ -48,3 +48,22 @@ the documented contract; the runtime itself is complete and tested.
   later export once a React app consumes it.
 
 MPL-2.0.
+
+## `@forkable-co/i18n/react` — the shared language picker
+
+A standardised, presentational `<LanguagePicker>` so every suite app renders the
+same control (and none ships a raw, unstyled `<select>` by accident):
+
+```tsx
+import { LanguagePicker } from "@forkable-co/i18n/react";
+
+<LanguagePicker value={locale} onChange={setLocale} locales={locales} label={t("Language")} />
+```
+
+It's a native `<select>` on purpose — this keeps i18n independent of the component
+kit's version — but injects its own default styling once at runtime, keyed to the
+suite design tokens (`--surface-2` / `--line` / `--accent`, with plain fallbacks),
+so it adopts each app's theme with no per-app CSS. Presentational only: the app's
+`LocaleProvider` owns the active locale and the enabled set and passes them in.
+Renders `null` when no non-English locale is available. `react` is an optional peer
+dependency — importing the runtime (`@forkable-co/i18n`) alone pulls in no React.
